@@ -29,7 +29,7 @@
     "note": "Visitors bring their own key (kept in their browser, sent only to the router they choose). Without a key the page offers an offline scripted demo that is clearly labelled as not an AI model."
   },
   "allowed_peers": [
-    "http://localhost:8082"
+    "https://hint-desk-math.vercel.app"
   ],
   "peer_policy": {
     "mode": "closed",
@@ -52,7 +52,7 @@
     "imports": [
       {
         "alias": "hint_desk",
-        "url": "http://localhost:8082/hint_desk"
+        "url": "https://hint-desk-math.vercel.app/hint_desk"
       }
     ],
     "link_updates": {

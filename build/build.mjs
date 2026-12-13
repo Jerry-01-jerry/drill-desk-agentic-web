@@ -66,6 +66,13 @@ out('hint-desk', 'agent-manifest.json', manifest({
 // CORS for public artifacts only (Netlify / Cloudflare Pages `_headers` format).
 const headers = `/agent-manifest.json\n  Access-Control-Allow-Origin: *\n/*.network.json\n  Access-Control-Allow-Origin: *\n/*.hocon\n  Access-Control-Allow-Origin: *\n/links.json\n  Access-Control-Allow-Origin: *\n/*\n  Content-Security-Policy: frame-ancestors 'none'\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: no-referrer\n`;
 out('drill-desk', '_headers', headers); out('hint-desk', '_headers', headers);
+// Same headers for Vercel (vercel.json); GitHub Pages ignores both and already sends ACAO: *.
+const vh = { headers: [
+  ...['/agent-manifest.json', '/(.*)\\.network\\.json', '/(.*)\\.hocon', '/links.json'].map((source) => ({ source, headers: [{ key: 'Access-Control-Allow-Origin', value: '*' }] })),
+  { source: '/(.*)', headers: [{ key: 'Content-Security-Policy', value: "frame-ancestors 'none'" }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' }] },
+] };
+out('drill-desk', 'vercel.json', vh); out('hint-desk', 'vercel.json', vh);
+out('drill-desk', '.nojekyll', ''); out('hint-desk', '.nojekyll', '');
 rmSync(join(root, 'hint-desk', 'runtime'), { recursive: true, force: true });
 cpSync(join(root, 'drill-desk', 'runtime'), join(root, 'hint-desk', 'runtime'), { recursive: true });
 cpSync(join(root, 'drill-desk', 'styles.css'), join(root, 'hint-desk', 'styles.css'));
