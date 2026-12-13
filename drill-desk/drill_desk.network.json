@@ -14,7 +14,7 @@
   },
   "max_steps": 8,
   "link_labels": {
-    "https://hint-desk-math.vercel.app/hint_desk": "Hint Desk"
+    "https://hint-desk-math.pages.dev/hint_desk": "Hint Desk"
   },
   "commondefs": {
     "replacement_strings": {
