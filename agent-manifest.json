@@ -1,0 +1,99 @@
+{
+  "brand": "Drill Desk",
+  "spec_profile": "Open Agentic Web MVP Profile 0.3",
+  "networks": [
+    {
+      "name": "drill_desk",
+      "front_man": "drill_coach",
+      "hocon": "./drill_desk.network.json",
+      "description": "Drill Desk: calculus and linear-algebra practice for university students. Gives fresh problems, checks answers with exact arithmetic in site code, tracks weak topics, and asks a separate Hint Desk site for a hint that never contains the answer.",
+      "tags": [
+        "agentified-website",
+        "education",
+        "math"
+      ],
+      "sample_queries": [
+        "Give me a determinant problem",
+        "My answer is 3/4",
+        "I'm stuck, can I get a hint?",
+        "What should I practise next?",
+        "Reset my progress"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "offline_demo": true,
+    "note": "Visitors bring their own key (kept in their browser, sent only to the router they choose). Without a key the page offers an offline scripted demo that is clearly labelled as not an AI model."
+  },
+  "allowed_peers": [
+    "https://hint-desk-math.vercel.app"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Contacts only Hint Desk, after the visitor approves each contact. Answer keys and study notes never leave this page; only the topic name may be shared."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "drill_desk",
+        "front_man": "drill_coach",
+        "aliases": [
+          "drill_desk",
+          "drill_coach"
+        ],
+        "url": "drill_desk"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "hint_desk",
+        "url": "https://hint-desk-math.vercel.app/hint_desk"
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_board",
+      "new_problem",
+      "check_answer",
+      "get_progress",
+      "reset_progress"
+    ],
+    "confirm_required": [
+      "reset_progress"
+    ]
+  },
+  "private_context": {
+    "fields": [
+      "topic",
+      "problem_id",
+      "study_notes"
+    ],
+    "to_peers": [
+      "topic"
+    ]
+  },
+  "limits": {
+    "max_depth": 3,
+    "max_invocations": 24,
+    "max_remote_calls": 4,
+    "max_steps": 8,
+    "max_elapsed_ms": 120000
+  }
+}
