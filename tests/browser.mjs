@@ -1,0 +1,51 @@
+// Real-browser smoke test (headless Chromium via Playwright). Run: node tests/browser.mjs
+import { spawn } from 'node:child_process';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { chromium } = require(process.env.PLAYWRIGHT_PATH || 'playwright');
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const procs = ['drill-desk:8081', 'hint-desk:8082'].map((s) => { const [d, p] = s.split(':'); return spawn(process.execPath, [join(root, 'tools/serve.mjs'), join(root, d), p], { stdio: 'ignore' }); });
+await new Promise((r) => setTimeout(r, 600));
+let passed = 0, failed = 0; const out = [];
+const check = (name, cond, extra = '') => { if (cond) { passed++; out.push(`ok   ${name}`); } else { failed++; out.push(`FAIL ${name} ${extra}`); } };
+const waitBots = async (page, k, ms = 15000) => { const t = Date.now(); while (Date.now() - t < ms) { if (await page.locator('.oaw-msg.bot:not(.pending)').count() > k) return true; await new Promise((r) => setTimeout(r, 100)); } return false; };
+const browser = await chromium.launch();
+try {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
+  const errors = []; page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); }); page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('http://localhost:8081/');
+  await page.waitForSelector('.oaw-msg.bot');
+  check('page loads and assistant mounts in offline demo mode', /offline demo/.test(await page.textContent('[data-r]')));
+  await page.click('button[data-t="determinant"]');
+  const prob = await page.textContent('#problem');
+  check('topic button puts a problem on the page', /det \[/.test(prob), prob);
+  await page.fill('#answer', 'abc'); await page.click('#check');
+  check('unreadable answer explained', /Could not read/.test(await page.textContent('#verdict')));
+  const ask = async (q) => { const n = await page.locator('.oaw-msg.bot').count(); await page.fill('[data-q]', q); await page.press('[data-q]', 'Enter'); await waitBots(page, n); return page.locator('.oaw-msg.bot').last().textContent(); };
+  const a1 = await ask('Give me a limit problem');
+  check('chat → site action updates the page', /lim\(x→/.test(a1) && /lim\(x→/.test(await page.textContent('#problem')), a1);
+  const n = await page.locator('.oaw-msg.bot').count();
+  await page.fill('[data-q]', "I'm stuck, can I get a hint?"); await page.press('[data-q]', 'Enter');
+  await page.waitForSelector('.oaw-modal', { timeout: 10000 });
+  const card = await page.textContent('.oaw-modal');
+  check('consent card names the peer origin and purpose', /localhost:8082/.test(card) && /hint_desk/.test(card), card);
+  await page.screenshot({ path: join(root, 'tests', 'screenshot-consent.png') });
+  await page.click('.oaw-modal button[data-v="once"]');
+  await waitBots(page, n);
+  const hint = await page.locator('.oaw-msg.bot').last().textContent();
+  check('peer network ran in this browser and returned a hint', /Hint from http:\/\/localhost:8082/.test(hint), hint);
+  await page.fill('[data-q]', 'reset my progress'); await page.press('[data-q]', 'Enter');
+  await page.waitForSelector('.oaw-modal', { timeout: 10000 }).catch(() => {});
+  const wcard = await page.textContent('.oaw-modal').catch(() => '');
+  check('destructive action shows confirmation with action + origin', /reset_progress/.test(wcard) && /localhost:8081/.test(wcard), wcard);
+  await page.click('.oaw-modal button[data-v="no"]').catch(() => {});
+  await page.click('[data-trace]');
+  await page.screenshot({ path: join(root, 'tests', 'screenshot-main.png') });
+  check('no console errors (CSP, modules, fetch)', errors.length === 0, errors.join(' | '));
+  const hp = await browser.newPage(); await hp.goto('http://localhost:8082/'); await hp.waitForSelector('.oaw-msg.bot');
+  check('Hint Desk page loads its own assistant', /Hint coach/.test(await hp.textContent('.oaw-head')));
+} finally { await browser.close(); procs.forEach((p) => p.kill()); }
+console.log(out.join('\n')); console.log(`\n${passed} passed, ${failed} failed`); process.exit(failed ? 1 : 0);

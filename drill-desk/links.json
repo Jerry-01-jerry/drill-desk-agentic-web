@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "drill_desk": {
+      "hint_desk": "http://localhost:8082/hint_desk"
+    }
+  }
+}

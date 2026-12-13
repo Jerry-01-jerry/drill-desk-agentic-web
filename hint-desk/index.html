@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self' https: http://localhost:* http://127.0.0.1:*; base-uri 'none'; form-action 'none'">
+<title>Hint Desk — one method hint, never the answer</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<header>
+  <div><h1>Hint Desk</h1><p>A small agentic site other study sites can call: one method hint for a practice problem, never the final answer. It never sees answer keys.</p></div>
+  <p class="oaw-small"><a href="./agent-manifest.json">agent-manifest.json</a> · <a href="./hint_desk.network.json">network</a> · <a href="./hint_desk.hocon">HOCON</a></p>
+</header>
+<main>
+  <section class="card">
+    <h2>Call me from your agentic site</h2>
+    <p>Add this peer-network URL to your agent's tools (or to your <code>links.json</code>):</p>
+    <p class="problem" id="url"></p>
+    <p class="oaw-small">The network definition is public and served with CORS. It runs in the caller's browser with the caller's model; this site never receives anyone's key or private context.</p>
+  </section>
+  <section class="card oaw" id="assistant"></section>
+</main>
+<script type="module" src="./hint-site.js"></script>
+</body>
+</html>

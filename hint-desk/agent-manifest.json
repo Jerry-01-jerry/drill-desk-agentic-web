@@ -1,0 +1,73 @@
+{
+  "brand": "Hint Desk",
+  "spec_profile": "Open Agentic Web MVP Profile 0.3",
+  "networks": [
+    {
+      "name": "hint_desk",
+      "front_man": "hint_coach",
+      "hocon": "./hint_desk.network.json",
+      "description": "Hint Desk: gives one method hint for a calculus or linear-algebra practice problem. It never sees answer keys and never gives final answers. Callable by other agentic sites.",
+      "tags": [
+        "education",
+        "math",
+        "callable-by-peers"
+      ],
+      "sample_queries": [
+        "One hint for a determinant problem",
+        "How do I start a 0/0 limit?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://openrouter.ai/api/v1",
+    "byok_router": "https://openrouter.ai/api/v1",
+    "mock": false,
+    "offline_demo": true,
+    "note": "Visitors bring their own key (kept in their browser, sent only to the router they choose). Without a key the page offers an offline scripted demo that is clearly labelled as not an AI model."
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls no other sites. Any agentic site may load this network."
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "hint_desk",
+        "front_man": "hint_coach",
+        "aliases": [
+          "hint_desk",
+          "hint_coach"
+        ],
+        "url": "hint_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "direct_byok": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "agentTools": []
+  },
+  "private_context": {
+    "fields": [],
+    "to_peers": []
+  },
+  "limits": {
+    "max_depth": 3,
+    "max_invocations": 24,
+    "max_remote_calls": 4,
+    "max_steps": 8,
+    "max_elapsed_ms": 120000
+  }
+}

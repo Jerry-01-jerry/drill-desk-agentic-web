@@ -1,0 +1,12 @@
+/agent-manifest.json
+  Access-Control-Allow-Origin: *
+/*.network.json
+  Access-Control-Allow-Origin: *
+/*.hocon
+  Access-Control-Allow-Origin: *
+/links.json
+  Access-Control-Allow-Origin: *
+/*
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
