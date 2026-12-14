@@ -51,7 +51,7 @@ out('drill-desk', 'drill_desk.hocon', header('drill_desk') + hocon(drill) + '\n'
 out('drill-desk', 'links.json', { version: 1, networks: { drill_desk: { hint_desk: hintUrl } } });
 out('drill-desk', 'agent-manifest.json', manifest({
   brand: 'Drill Desk', name: 'drill_desk', front: 'drill_coach', desc: drill.metadata.description, tags: ['agentified-website', 'education', 'math'], samples: drill.metadata.sample_queries,
-  peers: [hintOrigin], peerNote: 'Contacts only Hint Desk, after the visitor approves each contact. Answer keys and study notes never leave this page; only the topic name may be shared.',
+  peers: [hintOrigin], peerNote: 'Contacts only Hint Desk, after the visitor approves each contact. Only the topic and the problem text are shared; answer keys, visitor answers, study notes and API keys never leave this page.',
   imports: [{ alias: 'hint_desk', url: hintUrl }],
   actions: { version: 1, module: './site-actions.js', agentTools: actionNames, confirm_required: ['reset_progress'] },
   sly: { fields: ['topic', 'problem_id', 'study_notes'], to_peers: ['topic'] },

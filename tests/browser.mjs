@@ -32,6 +32,7 @@ try {
   await page.waitForSelector('.oaw-modal', { timeout: 10000 });
   const card = await page.textContent('.oaw-modal');
   check('consent card names the peer origin and purpose', /localhost:8082/.test(card) && /hint_desk/.test(card), card);
+  check('consent card states exactly what is shared (topic + problem text, never answer/notes/key)', /topic and the problem text/.test(card) && /never your answer, your study notes or your API key/.test(card), card);
   await page.screenshot({ path: join(root, 'tests', 'screenshot-consent.png') });
   await page.click('.oaw-modal button[data-v="once"]');
   await waitBots(page, n);

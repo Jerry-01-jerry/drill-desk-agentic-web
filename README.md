@@ -23,7 +23,7 @@ tests/        run.mjs (Node conformance + E2E, real HTTP origins), browser.mjs (
 ```
 node build/build.mjs dev          # origins localhost:8081 / localhost:8082
 node tests/run.mjs                # 28 passed, 0 failed  (2026-12-13)
-node tests/browser.mjs            # 9 passed, 0 failed   (needs `npm i playwright` or PLAYWRIGHT_PATH)
+node tests/browser.mjs            # 10 passed, 0 failed   (needs `npm i playwright` or PLAYWRIGHT_PATH)
 node tools/serve.mjs drill-desk 8081 & node tools/serve.mjs hint-desk 8082   # try it at http://localhost:8081
 DRILL_ORIGIN=https://… HINT_ORIGIN=https://… node build/build.mjs prod      # before deploying
 ```
