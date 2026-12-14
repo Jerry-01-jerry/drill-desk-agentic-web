@@ -31,6 +31,7 @@ $('answer').addEventListener('keydown', (e) => { if (e.key === 'Enter') check();
 mountAssistant({
   root: $('assistant'), actions, title: 'Drill coach',
   intro: 'Hi! Ask for a problem ("give me a limit problem"), tell me your answer, ask for a hint, or ask what to practise next.',
-  // Private context: travels with the request, not in chat text. Only "topic" may pass to Hint Desk.
+  // Private context: travels with the request, not in chat text. Only "topic" passes as private context;
+  // the request text carries the problem statement. Answer, problem_id, notes and API key never go to Hint Desk.
   slyData: () => { const s = store.get(); const p = s.current && problemFromId(s.current); return { topic: p?.topic, problem_id: s.current, study_notes: 'private: exam on Dec 28' }; },
 }).then((a) => { window.drillDesk = a; });

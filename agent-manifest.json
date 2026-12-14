@@ -34,7 +34,7 @@
   "peer_policy": {
     "mode": "closed",
     "deny_origins": [],
-    "note": "Contacts only Hint Desk, after the visitor approves each contact. Answer keys and study notes never leave this page; only the topic name may be shared."
+    "note": "Contacts only Hint Desk, after the visitor approves each contact. Only the topic and the problem text are shared; answer keys, visitor answers, study notes and API keys never leave this page."
   },
   "linking": {
     "protocol": "nsdeploy-link/v1",

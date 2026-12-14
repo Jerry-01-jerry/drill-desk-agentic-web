@@ -27,7 +27,7 @@ export function makeConsent() {
       return new Promise((resolve) => {
         const m = modal(`<h3>Contact another website?</h3>
           <p class="oaw-origin">${esc(origin)}</p><p>${esc(purpose)}</p>
-          <p class="oaw-small">Its agents will run here in your browser with your current AI model. It will not receive your API key, your answers or your study notes — only the topic name.</p>
+          <p class="oaw-small">Its agents will run here in your browser with your current AI model. It receives the topic and the problem text only — never your answer, your study notes or your API key.</p>
           <div class="oaw-row"><button data-v="deny" class="ghost">Deny</button><button data-v="once">Allow once</button><button data-v="session">Allow for this visit</button></div>`);
         m.addEventListener('click', (e) => {
           const v = e.target.dataset?.v; if (!v) return;
